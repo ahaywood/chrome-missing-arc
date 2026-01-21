@@ -1,0 +1,334 @@
+/* Options page styles */
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+  background: #f5f5f5;
+  color: #1a1a1a;
+  line-height: 1.6;
+}
+
+.container {
+  max-width: 700px;
+  margin: 0 auto;
+  padding: 40px 20px;
+}
+
+/* Header */
+header {
+  margin-bottom: 40px;
+}
+
+h1 {
+  font-size: 32px;
+  font-weight: 600;
+  margin-bottom: 8px;
+  color: #1a1a1a;
+}
+
+.subtitle {
+  font-size: 16px;
+  color: #666;
+}
+
+/* Sections */
+.settings-section {
+  background: white;
+  border-radius: 12px;
+  padding: 24px;
+  margin-bottom: 24px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+.settings-section h2 {
+  font-size: 20px;
+  font-weight: 600;
+  margin-bottom: 20px;
+  color: #1a1a1a;
+}
+
+/* Setting items */
+.setting-item {
+  margin-bottom: 24px;
+}
+
+.setting-item:last-child {
+  margin-bottom: 0;
+}
+
+.setting-item label {
+  display: block;
+  margin-bottom: 8px;
+}
+
+.setting-label {
+  display: block;
+  font-weight: 500;
+  font-size: 14px;
+  color: #1a1a1a;
+  margin-bottom: 4px;
+}
+
+.setting-description {
+  display: block;
+  font-size: 13px;
+  color: #666;
+}
+
+.setting-control {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+/* Input styles */
+input[type="range"] {
+  flex: 1;
+  height: 4px;
+  background: #e0e0e0;
+  border-radius: 2px;
+  outline: none;
+  -webkit-appearance: none;
+}
+
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 16px;
+  height: 16px;
+  background: #2196F3;
+  border-radius: 50%;
+  cursor: pointer;
+}
+
+input[type="range"]::-moz-range-thumb {
+  width: 16px;
+  height: 16px;
+  background: #2196F3;
+  border-radius: 50%;
+  cursor: pointer;
+  border: none;
+}
+
+.setting-value {
+  min-width: 30px;
+  font-weight: 500;
+  color: #1a1a1a;
+}
+
+select {
+  flex: 1;
+  padding: 8px 12px;
+  border: 1px solid #e0e0e0;
+  border-radius: 6px;
+  font-size: 14px;
+  background: white;
+  color: #1a1a1a;
+  cursor: pointer;
+  outline: none;
+}
+
+select:focus {
+  border-color: #2196F3;
+}
+
+.shortcut-input {
+  flex: 1;
+  padding: 8px 12px;
+  border: 1px solid #e0e0e0;
+  border-radius: 6px;
+  font-size: 14px;
+  background: white;
+  color: #1a1a1a;
+  cursor: pointer;
+  outline: none;
+}
+
+.shortcut-input:focus {
+  border-color: #2196F3;
+  background: #f9f9f9;
+}
+
+.shortcut-input.recording {
+  border-color: #ff9800;
+  background: #fff8e1;
+}
+
+/* Info box */
+.info-box {
+  background: #e3f2fd;
+  border-left: 4px solid #2196F3;
+  padding: 12px 16px;
+  border-radius: 4px;
+  font-size: 13px;
+  color: #1565c0;
+  margin-top: 16px;
+}
+
+/* About section */
+.about-text {
+  font-size: 14px;
+  color: #666;
+  margin-bottom: 12px;
+}
+
+.about-links {
+  display: flex;
+  gap: 16px;
+  margin-top: 16px;
+}
+
+.about-links a {
+  color: #2196F3;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.about-links a:hover {
+  text-decoration: underline;
+}
+
+kbd {
+  background: #f5f5f5;
+  border: 1px solid #ccc;
+  border-radius: 3px;
+  padding: 2px 6px;
+  font-family: monospace;
+  font-size: 12px;
+}
+
+/* Footer */
+footer {
+  margin-top: 32px;
+}
+
+.button-group {
+  display: flex;
+  gap: 12px;
+  justify-content: flex-end;
+}
+
+.button {
+  padding: 10px 20px;
+  border: none;
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.button-primary {
+  background: #2196F3;
+  color: white;
+}
+
+.button-primary:hover {
+  background: #1976D2;
+}
+
+.button-secondary {
+  background: white;
+  color: #666;
+  border: 1px solid #e0e0e0;
+}
+
+.button-secondary:hover {
+  background: #f5f5f5;
+}
+
+.status-message {
+  margin-top: 12px;
+  padding: 10px;
+  border-radius: 6px;
+  font-size: 14px;
+  text-align: center;
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+
+.status-message.show {
+  opacity: 1;
+}
+
+.status-message.success {
+  background: #e8f5e9;
+  color: #2e7d32;
+}
+
+.status-message.error {
+  background: #ffebee;
+  color: #c62828;
+}
+
+/* Dark mode */
+@media (prefers-color-scheme: dark) {
+  body {
+    background: #1a1a1a;
+    color: #e0e0e0;
+  }
+
+  h1, .setting-label {
+    color: #e0e0e0;
+  }
+
+  .subtitle, .setting-description, .about-text {
+    color: #aaa;
+  }
+
+  .settings-section {
+    background: #2a2a2a;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+  }
+
+  .settings-section h2 {
+    color: #e0e0e0;
+  }
+
+  input[type="range"] {
+    background: #3a3a3a;
+  }
+
+  select, .shortcut-input {
+    background: #2a2a2a;
+    border-color: #3a3a3a;
+    color: #e0e0e0;
+  }
+
+  select:focus, .shortcut-input:focus {
+    border-color: #2196F3;
+  }
+
+  .shortcut-input.recording {
+    background: #3a2f1a;
+    border-color: #ff9800;
+  }
+
+  .info-box {
+    background: #1a2a3a;
+    border-color: #2196F3;
+    color: #64b5f6;
+  }
+
+  .button-secondary {
+    background: #2a2a2a;
+    color: #aaa;
+    border-color: #3a3a3a;
+  }
+
+  .button-secondary:hover {
+    background: #3a3a3a;
+  }
+
+  kbd {
+    background: #3a3a3a;
+    border-color: #555;
+    color: #e0e0e0;
+  }
+}

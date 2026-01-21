@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html>
+<head><title>Icon Generator</title></head>
+<body>
+<canvas id="canvas16" width="16" height="16"></canvas>
+<canvas id="canvas48" width="48" height="48"></canvas>
+<canvas id="canvas128" width="128" height="128"></canvas>
+<script>
+function drawIcon(canvas) {
+  const ctx = canvas.getContext('2d');
+  const size = canvas.width;
+  
+  // Background
+  ctx.fillStyle = '#667eea';
+  ctx.beginPath();
+  ctx.roundRect(0, 0, size, size, size / 5);
+  ctx.fill();
+  
+  // Tab icon (simplified)
+  const centerX = size / 2;
+  const centerY = size / 2;
+  const scale = size / 128;
+  
+  ctx.fillStyle = 'white';
+  ctx.globalAlpha = 0.6;
+  ctx.beginPath();
+  ctx.moveTo(40 * scale, 50 * scale);
+  ctx.lineTo(64 * scale, 35 * scale);
+  ctx.lineTo(88 * scale, 50 * scale);
+  ctx.lineTo(88 * scale, 65 * scale);
+  ctx.lineTo(64 * scale, 80 * scale);
+  ctx.lineTo(40 * scale, 65 * scale);
+  ctx.closePath();
+  ctx.fill();
+  
+  ctx.globalAlpha = 1;
+  ctx.beginPath();
+  ctx.moveTo(40 * scale, 63 * scale);
+  ctx.lineTo(64 * scale, 48 * scale);
+  ctx.lineTo(88 * scale, 63 * scale);
+  ctx.lineTo(88 * scale, 78 * scale);
+  ctx.lineTo(64 * scale, 93 * scale);
+  ctx.lineTo(40 * scale, 78 * scale);
+  ctx.closePath();
+  ctx.fill();
+}
+
+['canvas16', 'canvas48', 'canvas128'].forEach(id => {
+  drawIcon(document.getElementById(id));
+});
+
+console.log('Icons drawn. Right-click each canvas and save as PNG:');
+console.log('- icon-16.png');
+console.log('- icon-48.png');  
+console.log('- icon-128.png');
+</script>
+</body>
+</html>

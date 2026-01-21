@@ -1,0 +1,227 @@
+/* Visual tab picker styles - Minimalist design */
+
+#mru-tab-picker {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: 2147483647; /* Maximum z-index */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+}
+
+/* Backdrop */
+#mru-tab-picker::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.4);
+  opacity: 0;
+  transition: opacity 0.15s ease-out;
+}
+
+#mru-tab-picker.mru-picker-visible::before {
+  opacity: 1;
+}
+
+/* Container */
+.mru-picker-container {
+  position: relative;
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+  width: 500px;
+  max-width: 90vw;
+  max-height: 70vh;
+  overflow: hidden;
+  pointer-events: auto;
+  opacity: 0;
+  transform: scale(0.9) translateY(20px);
+  transition: opacity 0.15s ease-out, transform 0.15s ease-out;
+}
+
+#mru-tab-picker.mru-picker-visible .mru-picker-container {
+  opacity: 1;
+  transform: scale(1) translateY(0);
+}
+
+/* Tab list */
+.mru-picker-list {
+  max-height: 400px;
+  overflow-y: auto;
+  padding: 8px;
+}
+
+/* Custom scrollbar */
+.mru-picker-list::-webkit-scrollbar {
+  width: 8px;
+}
+
+.mru-picker-list::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.mru-picker-list::-webkit-scrollbar-thumb {
+  background: #ccc;
+  border-radius: 4px;
+}
+
+.mru-picker-list::-webkit-scrollbar-thumb:hover {
+  background: #aaa;
+}
+
+/* Tab item */
+.mru-picker-item {
+  display: flex;
+  align-items: center;
+  padding: 12px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background-color 0.1s ease;
+  gap: 12px;
+}
+
+.mru-picker-item:hover {
+  background: #f5f5f5;
+}
+
+.mru-picker-item-selected {
+  background: #e3f2fd;
+}
+
+.mru-picker-item-selected:hover {
+  background: #e3f2fd;
+}
+
+/* Favicon */
+.mru-picker-favicon {
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+  object-fit: contain;
+}
+
+/* Tab info */
+.mru-picker-info {
+  flex: 1;
+  min-width: 0; /* Allow text truncation */
+}
+
+.mru-picker-title {
+  font-size: 14px;
+  font-weight: 500;
+  color: #1a1a1a;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  margin-bottom: 2px;
+}
+
+.mru-picker-url {
+  font-size: 12px;
+  color: #666;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Footer */
+.mru-picker-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 16px;
+  background: #f8f8f8;
+  border-top: 1px solid #e0e0e0;
+  font-size: 12px;
+  color: #666;
+}
+
+.mru-picker-position {
+  font-weight: 500;
+  color: #1a1a1a;
+}
+
+.mru-picker-hint {
+  font-style: italic;
+}
+
+/* Hidden state */
+.mru-picker-hidden {
+  display: none !important;
+}
+
+/* Brief message (for "not enough tabs" etc.) */
+.mru-picker-message {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 2147483647;
+  background: rgba(0, 0, 0, 0.85);
+  color: white;
+  padding: 16px 24px;
+  border-radius: 8px;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+  font-size: 14px;
+  pointer-events: none;
+  opacity: 1;
+  transition: opacity 0.3s ease;
+}
+
+.mru-picker-message-fade {
+  opacity: 0;
+}
+
+/* Dark mode support */
+@media (prefers-color-scheme: dark) {
+  .mru-picker-container {
+    background: #2a2a2a;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.6);
+  }
+
+  .mru-picker-item:hover {
+    background: #3a3a3a;
+  }
+
+  .mru-picker-item-selected {
+    background: #1e3a5f;
+  }
+
+  .mru-picker-item-selected:hover {
+    background: #1e3a5f;
+  }
+
+  .mru-picker-title {
+    color: #e0e0e0;
+  }
+
+  .mru-picker-url {
+    color: #aaa;
+  }
+
+  .mru-picker-footer {
+    background: #1a1a1a;
+    border-top: 1px solid #3a3a3a;
+    color: #aaa;
+  }
+
+  .mru-picker-position {
+    color: #e0e0e0;
+  }
+
+  .mru-picker-list::-webkit-scrollbar-thumb {
+    background: #555;
+  }
+
+  .mru-picker-list::-webkit-scrollbar-thumb:hover {
+    background: #666;
+  }
+}

@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Recent Tabs Switcher - Settings</title>
+  <link rel="stylesheet" href="options.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Recent Tabs Switcher</h1>
+      <p class="subtitle">Configure your tab switching preferences</p>
+    </header>
+
+    <main>
+      <section class="settings-section">
+        <h2>General Settings</h2>
+        
+        <div class="setting-item">
+          <label for="maxTabs">
+            <span class="setting-label">Number of tabs to track</span>
+            <span class="setting-description">How many recent tabs to remember (5-20)</span>
+          </label>
+          <div class="setting-control">
+            <input type="range" id="maxTabs" min="5" max="20" step="1" value="10">
+            <span id="maxTabsValue" class="setting-value">10</span>
+          </div>
+        </div>
+
+        <div class="setting-item">
+          <label for="pickerPosition">
+            <span class="setting-label">Picker position</span>
+            <span class="setting-description">Where to display the tab picker overlay</span>
+          </label>
+          <div class="setting-control">
+            <select id="pickerPosition">
+              <option value="center">Center</option>
+              <option value="top">Top</option>
+              <option value="bottom">Bottom</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="setting-item">
+          <label for="theme">
+            <span class="setting-label">Theme</span>
+            <span class="setting-description">Visual appearance of the picker</span>
+          </label>
+          <div class="setting-control">
+            <select id="theme">
+              <option value="auto">Auto (match system)</option>
+              <option value="light">Light</option>
+              <option value="dark">Dark</option>
+            </select>
+          </div>
+        </div>
+      </section>
+
+      <section class="settings-section">
+        <h2>Keyboard Shortcuts</h2>
+        
+        <div class="setting-item">
+          <label>
+            <span class="setting-label">Forward cycling</span>
+            <span class="setting-description">Cycle to next recent tab</span>
+          </label>
+          <div class="setting-control">
+            <input type="text" id="forwardShortcut" class="shortcut-input" readonly placeholder="Click to set">
+          </div>
+        </div>
+
+        <div class="setting-item">
+          <label>
+            <span class="setting-label">Backward cycling</span>
+            <span class="setting-description">Cycle to previous recent tab</span>
+          </label>
+          <div class="setting-control">
+            <input type="text" id="backwardShortcut" class="shortcut-input" readonly placeholder="Click to set">
+          </div>
+        </div>
+
+        <div class="info-box">
+          <strong>Note:</strong> Keyboard shortcuts use the physical Control key on all platforms. 
+          On Mac, this is the Control key, not Command (⌘).
+        </div>
+      </section>
+
+      <section class="settings-section">
+        <h2>About</h2>
+        <p class="about-text">
+          Recent Tabs Switcher enables Arc-like tab navigation using most recently used (MRU) order. 
+          Press <kbd>Ctrl+~</kbd> to cycle through your recent tabs.
+        </p>
+        <p class="about-text">
+          Version 1.0.0
+        </p>
+        <div class="about-links">
+          <a href="https://github.com/yourusername/recent-tabs-switcher" target="_blank">GitHub</a>
+          <a href="https://github.com/yourusername/recent-tabs-switcher/issues" target="_blank">Report Issue</a>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="button-group">
+        <button id="resetBtn" class="button button-secondary">Reset to Defaults</button>
+        <button id="saveBtn" class="button button-primary">Save Settings</button>
+      </div>
+      <div id="statusMessage" class="status-message"></div>
+    </footer>
+  </div>
+
+  <script src="options.js"></script>
+</body>
+</html>

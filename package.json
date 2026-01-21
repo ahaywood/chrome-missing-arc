@@ -1,0 +1,21 @@
+{
+  "name": "recent-tabs-switcher",
+  "version": "1.0.0",
+  "description": "Chrome extension for switching tabs by most recently used order",
+  "scripts": {
+    "build": "node build.js",
+    "watch": "node build.js --watch",
+    "clean": "rm -rf dist"
+  },
+  "keywords": [
+    "chrome-extension",
+    "tabs",
+    "productivity",
+    "mru"
+  ],
+  "author": "",
+  "license": "MIT",
+  "devDependencies": {
+    "esbuild": "^0.19.0"
+  }
+}
