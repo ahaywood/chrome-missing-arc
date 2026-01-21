@@ -9,6 +9,8 @@
   let currentIndex = 0;
   let isCtrlPressed = false;
   let isCycling = false;
+  let isInitializing = false; // Guard against duplicate initialization
+  let lastKeyPressTime = 0; // For debouncing
 
   // Key codes
   const CTRL_KEY = 'Control';
@@ -17,9 +19,21 @@
 
   // Initialize
   function init() {
+    // Wait for document.documentElement to be available
+    if (!document.documentElement) {
+      console.warn('Document element not ready, retrying...');
+      setTimeout(init, 100);
+      return;
+    }
+
     createPickerElement();
     setupKeyboardListeners();
     setupMessageListener();
+
+    // Signal to background that content script is ready
+    chrome.runtime.sendMessage({ type: 'CONTENT_SCRIPT_READY' }).catch(() => {
+      // Background might not be ready yet, that's okay
+    });
   }
 
   // Create picker DOM element
@@ -54,12 +68,19 @@
       event.preventDefault();
       event.stopPropagation();
 
+      // Debounce rapid key presses (50ms threshold)
+      const now = Date.now();
+      if (now - lastKeyPressTime < 50) {
+        return;
+      }
+      lastKeyPressTime = now;
+
       const isReverse = event.shiftKey;
 
-      if (!isCycling) {
-        // Start cycling
+      if (!isCycling && !isInitializing) {
+        // Start cycling with guard to prevent duplicate initialization
         startCycling();
-      } else {
+      } else if (isCycling) {
         // Continue cycling (next/previous)
         cycleNext(isReverse);
       }
@@ -95,48 +116,86 @@
 
   // Start cycling through tabs
   async function startCycling() {
+    // Guard against duplicate initialization
+    if (isInitializing || isCycling) {
+      return;
+    }
+
+    isInitializing = true;
+
     try {
-      const response = await chrome.runtime.sendMessage({ type: 'START_CYCLING' });
+      // Add timeout to message passing to prevent hanging
+      const response = await Promise.race([
+        chrome.runtime.sendMessage({ type: 'START_CYCLING' }),
+        new Promise((_, reject) => 
+          setTimeout(() => reject(new Error('Message timeout')), 2000)
+        )
+      ]);
       
-      if (response.success) {
+      if (response && response.success) {
         isCycling = true;
         currentTabs = response.tabs;
         currentIndex = response.currentIndex;
         showPicker();
-      } else if (response.reason === 'not_enough_tabs') {
+      } else if (response && response.reason === 'not_enough_tabs') {
         // Show brief message that there aren't enough tabs
         showBriefMessage('Not enough tabs to switch');
       }
     } catch (error) {
       console.error('Error starting cycling:', error);
+      // Show user-friendly error message
+      if (error.message === 'Message timeout') {
+        showBriefMessage('Tab switcher timeout - please try again');
+      }
+    } finally {
+      isInitializing = false;
     }
   }
 
   // Cycle to next/previous tab
   async function cycleNext(reverse = false) {
     try {
-      const response = await chrome.runtime.sendMessage({ 
-        type: 'CYCLE_NEXT',
-        reverse 
-      });
+      const response = await Promise.race([
+        chrome.runtime.sendMessage({ 
+          type: 'CYCLE_NEXT',
+          reverse 
+        }),
+        new Promise((_, reject) => 
+          setTimeout(() => reject(new Error('Message timeout')), 2000)
+        )
+      ]);
       
-      if (response.success) {
+      if (response && response.success) {
         currentIndex = response.currentIndex;
         updatePicker();
+      } else {
+        console.warn('Cycle next failed:', response);
       }
     } catch (error) {
       console.error('Error cycling:', error);
+      // On timeout or error, cancel cycling gracefully
+      if (error.message === 'Message timeout') {
+        showBriefMessage('Connection lost - canceling');
+        hidePicker();
+        isCycling = false;
+      }
     }
   }
 
   // Commit the tab switch
   async function commitSwitch() {
     try {
-      await chrome.runtime.sendMessage({ type: 'COMMIT_SWITCH' });
+      await Promise.race([
+        chrome.runtime.sendMessage({ type: 'COMMIT_SWITCH' }),
+        new Promise((_, reject) => 
+          setTimeout(() => reject(new Error('Message timeout')), 2000)
+        )
+      ]);
       hidePicker();
       isCycling = false;
     } catch (error) {
       console.error('Error committing switch:', error);
+      // Even on error, clean up the UI state
       hidePicker();
       isCycling = false;
     }
@@ -145,11 +204,17 @@
   // Cancel cycling
   async function cancelCycling() {
     try {
-      await chrome.runtime.sendMessage({ type: 'CANCEL_CYCLING' });
+      await Promise.race([
+        chrome.runtime.sendMessage({ type: 'CANCEL_CYCLING' }),
+        new Promise((_, reject) => 
+          setTimeout(() => reject(new Error('Message timeout')), 2000)
+        )
+      ]);
       hidePicker();
       isCycling = false;
     } catch (error) {
       console.error('Error canceling:', error);
+      // Even on error, clean up the UI state
       hidePicker();
       isCycling = false;
     }
